@@ -1,0 +1,144 @@
+openapi: 3.0.3
+info:
+  title: Layanan Pesanan
+  description: Membuat pesanan, mengelola status, dan mengoordinasikan Saga.
+  version: 1.0.0
+paths:
+  /v1/pesanan:
+    post:
+      summary: Buat pesanan (memulai Saga)
+      operationId: buatPesanan
+      tags:
+      - pesanan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PesananBaru'
+      responses:
+        '201':
+          description: Pesanan diterima
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pesanan'
+        '409':
+          description: Stok tidak cukup
+          content: &id001
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422': &id002
+          description: Galat
+          content: *id001
+        '502':
+          description: Layanan lain gagal
+          content: *id001
+  /v1/pesanan/{id}:
+    get:
+      summary: Lihat pesanan
+      operationId: lihatPesanan
+      tags:
+      - pesanan
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Pesanan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pesanan'
+        '404': *id002
+  /health:
+    get:
+      summary: Status layanan
+      operationId: health
+      tags:
+      - operasional
+      responses:
+        '200':
+          description: Layanan hidup
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+components:
+  schemas:
+    Error:
+      type: object
+      required:
+      - kode
+      - pesan
+      properties:
+        kode:
+          type: string
+        pesan:
+          type: string
+    Health:
+      type: object
+      required:
+      - status
+      - service
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+        version:
+          type: string
+    ItemPesanan:
+      type: object
+      required:
+      - menu_id
+      - tipe
+      - jumlah
+      properties:
+        menu_id:
+          type: string
+        tipe:
+          type: string
+        jumlah:
+          type: integer
+          minimum: 1
+    PesananBaru:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/ItemPesanan'
+    Pesanan:
+      type: object
+      required:
+      - id
+      - status
+      - items
+      - total
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          enum:
+          - DITERIMA
+          - DIBAYAR
+          - GAGAL
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemPesanan'
+        total:
+          type: integer
+          description: Rupiah
+        alasan_gagal:
+          type: string

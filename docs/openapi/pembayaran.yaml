@@ -1,0 +1,123 @@
+openapi: 3.0.3
+info:
+  title: Layanan Pembayaran
+  description: Simulasi pembayaran dan pengembalian dana. Tidak memproses uang sungguhan.
+  version: 1.0.0
+paths:
+  /v1/pembayaran:
+    post:
+      summary: Simulasi bayar
+      operationId: bayar
+      tags:
+      - pembayaran
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PermintaanBayar'
+      responses:
+        '201':
+          description: Pembayaran berhasil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pembayaran'
+        '402':
+          description: Pembayaran ditolak (simulasi)
+          content: &id001
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422': &id002
+          description: Galat
+          content: *id001
+  /v1/pembayaran/{id}/refund:
+    post:
+      summary: 'Kompensasi: kembalikan dana'
+      operationId: refund
+      tags:
+      - pembayaran
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Dana dikembalikan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pembayaran'
+        '404': *id002
+  /health:
+    get:
+      summary: Status layanan
+      operationId: health
+      tags:
+      - operasional
+      responses:
+        '200':
+          description: Layanan hidup
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+components:
+  schemas:
+    Error:
+      type: object
+      required:
+      - kode
+      - pesan
+      properties:
+        kode:
+          type: string
+        pesan:
+          type: string
+    Health:
+      type: object
+      required:
+      - status
+      - service
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+        version:
+          type: string
+    PermintaanBayar:
+      type: object
+      required:
+      - order_id
+      - jumlah
+      properties:
+        order_id:
+          type: string
+        jumlah:
+          type: integer
+          description: Rupiah
+          minimum: 1
+    Pembayaran:
+      type: object
+      required:
+      - id
+      - order_id
+      - status
+      properties:
+        id:
+          type: string
+        order_id:
+          type: string
+        jumlah:
+          type: integer
+        status:
+          type: string
+          enum:
+          - BERHASIL
+          - DITOLAK
+          - DIKEMBALIKAN

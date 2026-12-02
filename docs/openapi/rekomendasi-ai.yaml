@@ -1,0 +1,83 @@
+openapi: 3.0.3
+info:
+  title: Layanan Rekomendasi AI
+  description: Rekomendasi menu berbasis aturan statistik sederhana pada data contoh. Model dimuat dari
+    berkas berversi.
+  version: 1.0.0
+paths:
+  /v1/rekomendasi:
+    get:
+      summary: Menu yang disarankan
+      operationId: rekomendasi
+      tags:
+      - rekomendasi
+      parameters:
+      - name: menu_id
+        in: query
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Daftar rekomendasi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rekomendasi'
+  /health:
+    get:
+      summary: Status layanan
+      operationId: health
+      tags:
+      - operasional
+      responses:
+        '200':
+          description: Layanan hidup
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+components:
+  schemas:
+    Error:
+      type: object
+      required:
+      - kode
+      - pesan
+      properties:
+        kode:
+          type: string
+        pesan:
+          type: string
+    Health:
+      type: object
+      required:
+      - status
+      - service
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+        version:
+          type: string
+    Rekomendasi:
+      type: object
+      required:
+      - versi_model
+      - rekomendasi
+      properties:
+        versi_model:
+          type: string
+          example: v1
+        rekomendasi:
+          type: array
+          items:
+            type: object
+            properties:
+              menu_id:
+                type: string
+              skor:
+                type: number
+        catatan:
+          type: string

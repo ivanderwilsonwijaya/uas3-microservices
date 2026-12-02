@@ -1,0 +1,140 @@
+openapi: 3.0.3
+info:
+  title: API Gateway (BFF)
+  description: 'Satu pintu masuk: perutean, autentikasi token, dan endpoint komposit. Tanpa data bisnis.'
+  version: 1.0.0
+paths:
+  /v1/auth/token:
+    post:
+      summary: Tukar kredensial dengan token
+      operationId: buatToken
+      tags:
+      - auth
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - username
+              - password
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                  token_type:
+                    type: string
+                    example: Bearer
+        '401': &id001
+          description: Galat
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/ringkasan-menu:
+    get:
+      summary: 'Komposit: menu dan rekomendasi dalam satu respons'
+      operationId: ringkasanMenu
+      tags:
+      - komposit
+      responses:
+        '200':
+          description: Ringkasan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RingkasanMenu'
+        '401': *id001
+  /v1/menu:
+    get:
+      summary: Diteruskan ke Katalog
+      operationId: gwMenu
+      tags:
+      - rute
+      responses:
+        '200':
+          description: Lihat kontrak Layanan Katalog
+        '401': *id001
+  /v1/pesanan:
+    post:
+      summary: Diteruskan ke Pesanan
+      operationId: gwBuatPesanan
+      tags:
+      - rute
+      responses:
+        '201':
+          description: Lihat kontrak Layanan Pesanan
+        '401': *id001
+  /health:
+    get:
+      summary: Status layanan
+      operationId: health
+      tags:
+      - operasional
+      responses:
+        '200':
+          description: Layanan hidup
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+components:
+  schemas:
+    Error:
+      type: object
+      required:
+      - kode
+      - pesan
+      properties:
+        kode:
+          type: string
+        pesan:
+          type: string
+    Health:
+      type: object
+      required:
+      - status
+      - service
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+        version:
+          type: string
+    RingkasanMenu:
+      type: object
+      required:
+      - menu
+      properties:
+        menu:
+          type: array
+          items:
+            type: object
+        rekomendasi:
+          type: array
+          nullable: true
+          items:
+            type: object
+          description: Kosong bila layanan Rekomendasi AI sedang mati (fallback)
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+- bearerAuth: []

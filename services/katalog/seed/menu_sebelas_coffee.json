@@ -1,0 +1,744 @@
+{
+  "toko": "Sebelas Coffee - Balcos Compound",
+  "sumber": "foto menu yang difoto sendiri oleh pengguna",
+  "mata_uang": "IDR",
+  "catatan": [
+    "Angka pada menu diasumsikan dalam ribuan rupiah (14 = Rp14.000).",
+    "Dua kolom harga pada menu diasumsikan panas dan dingin; cocokkan dengan menu asli.",
+    "Stok tidak ada di menu. Isi stok contoh saat membuat basis data Katalog (Hari 3)."
+  ],
+  "menu": [
+    {
+      "id": "americano",
+      "nama": "Americano",
+      "kategori": "Basic",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 14000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 18000
+        }
+      ]
+    },
+    {
+      "id": "basic-latte",
+      "nama": "Basic Latte",
+      "kategori": "Basic",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 16000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 20000
+        }
+      ]
+    },
+    {
+      "id": "neera",
+      "nama": "Neera",
+      "kategori": "Signature",
+      "deskripsi": "latte with palm sugar",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 18000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 23000
+        }
+      ]
+    },
+    {
+      "id": "jeeva",
+      "nama": "Jeeva",
+      "kategori": "Signature",
+      "deskripsi": "latte with condensed milk",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 18000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 23000
+        }
+      ]
+    },
+    {
+      "id": "espresso-tonic",
+      "nama": "Espresso Tonic",
+      "kategori": "Signature",
+      "deskripsi": "sparkling coffee with lemon",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 18000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 23000
+        }
+      ]
+    },
+    {
+      "id": "kaara",
+      "nama": "Kaara",
+      "kategori": "Signature",
+      "deskripsi": "latte with salted caramel",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "ramashok",
+      "nama": "Ramashok",
+      "kategori": "Coffee Mocktail",
+      "deskripsi": "sweet lemon americano",
+      "varian": [
+        {
+          "tipe": "standar",
+          "harga": 18000
+        }
+      ]
+    },
+    {
+      "id": "coda-330ml",
+      "nama": "Coda 330ml",
+      "kategori": "Coffee Mocktail",
+      "deskripsi": "carbonated coldbrew coffee with earl grey tea",
+      "varian": [
+        {
+          "tipe": "standar",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "latte-creme-brulee",
+      "nama": "Latte Creme Brulee",
+      "kategori": "Flavoured Latte",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "latte-butterscotch",
+      "nama": "Latte Butterscotch",
+      "kategori": "Flavoured Latte",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "latte-baileys",
+      "nama": "Latte Baileys",
+      "kategori": "Flavoured Latte",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "latte-rum",
+      "nama": "Latte Rum",
+      "kategori": "Flavoured Latte",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "latte-hazelnut",
+      "nama": "Latte Hazelnut",
+      "kategori": "Flavoured Latte",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "latte-tiramisu",
+      "nama": "Latte Tiramisu",
+      "kategori": "Flavoured Latte",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "latte-vanilla",
+      "nama": "Latte Vanilla",
+      "kategori": "Flavoured Latte",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "latte-banana",
+      "nama": "Latte Banana",
+      "kategori": "Flavoured Latte",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "latte-lychee",
+      "nama": "Latte Lychee",
+      "kategori": "Flavoured Latte",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "latte-butter-vanilla",
+      "nama": "Latte Butter Vanilla",
+      "kategori": "Flavoured Latte",
+      "deskripsi": "butterscotch & vanilla",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "latte-noccio",
+      "nama": "Latte Noccio",
+      "kategori": "Flavoured Latte",
+      "deskripsi": "hazelnut & rum",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "latte-vanilla-rum",
+      "nama": "Latte Vanilla Rum",
+      "kategori": "Flavoured Latte",
+      "deskripsi": "vanilla & rum",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "dripbag-01-sungai-penuh",
+      "nama": "Dripbag 01 Sungai Penuh",
+      "kategori": "Dripbag Coffee",
+      "deskripsi": "pour over (panas) atau japanese drip (dingin)",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 18000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 18000
+        }
+      ]
+    },
+    {
+      "id": "dripbag-02-aceh-gayo",
+      "nama": "Dripbag 02 Aceh Gayo",
+      "kategori": "Dripbag Coffee",
+      "deskripsi": "pour over (panas) atau japanese drip (dingin)",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 18000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 18000
+        }
+      ]
+    },
+    {
+      "id": "dripbag-03-sulawesi-malino",
+      "nama": "Dripbag 03 Sulawesi Malino",
+      "kategori": "Dripbag Coffee",
+      "deskripsi": "pour over (panas) atau japanese drip (dingin)",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 18000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 18000
+        }
+      ]
+    },
+    {
+      "id": "dripbag-04-sunda-aromanis",
+      "nama": "Dripbag 04 Sunda Aromanis",
+      "kategori": "Dripbag Coffee",
+      "deskripsi": "pour over (panas) atau japanese drip (dingin)",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 18000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 18000
+        }
+      ]
+    },
+    {
+      "id": "dripbag-05-java-ijen",
+      "nama": "Dripbag 05 Java Ijen",
+      "kategori": "Dripbag Coffee",
+      "deskripsi": "pour over (panas) atau japanese drip (dingin)",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 18000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 18000
+        }
+      ]
+    },
+    {
+      "id": "mochachip",
+      "nama": "Mochachip",
+      "kategori": "Specials",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "standar",
+          "harga": 22000
+        }
+      ]
+    },
+    {
+      "id": "nutty-neera",
+      "nama": "Nutty Neera",
+      "kategori": "Specials",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "standar",
+          "harga": 22000
+        }
+      ]
+    },
+    {
+      "id": "strawberry-fizz",
+      "nama": "Strawberry Fizz",
+      "kategori": "Non Coffee",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 18000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 22000
+        }
+      ]
+    },
+    {
+      "id": "mango-fizz",
+      "nama": "Mango Fizz",
+      "kategori": "Non Coffee",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 18000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 22000
+        }
+      ]
+    },
+    {
+      "id": "chocolate-latte",
+      "nama": "Chocolate Latte",
+      "kategori": "Non Coffee",
+      "deskripsi": "tambahan rasa: hazelnut, banana, rum, baileys (+2)",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ],
+      "tambahan": [
+        {
+          "nama": "tambahan rasa",
+          "harga": 2000
+        }
+      ]
+    },
+    {
+      "id": "strawberry-latte",
+      "nama": "Strawberry Latte",
+      "kategori": "Non Coffee",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "red-velvet-latte",
+      "nama": "Red Velvet Latte",
+      "kategori": "Non Coffee",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ]
+    },
+    {
+      "id": "matcha-latte",
+      "nama": "Matcha Latte",
+      "kategori": "Non Coffee",
+      "deskripsi": "tambahan strawberry puree (+3)",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 20000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 25000
+        }
+      ],
+      "tambahan": [
+        {
+          "nama": "strawberry puree",
+          "harga": 3000
+        }
+      ]
+    },
+    {
+      "id": "regal-series",
+      "nama": "Regal Series",
+      "kategori": "Non Coffee",
+      "deskripsi": "regalium / brugal / strawberry",
+      "varian": [
+        {
+          "tipe": "panas",
+          "harga": 22000
+        },
+        {
+          "tipe": "dingin",
+          "harga": 27000
+        }
+      ]
+    },
+    {
+      "id": "oat-crunch",
+      "nama": "Oat Crunch",
+      "kategori": "Non Coffee",
+      "deskripsi": "popcorn / creme brulee",
+      "varian": [
+        {
+          "tipe": "standar",
+          "harga": 22000
+        }
+      ]
+    },
+    {
+      "id": "bottled-latte-500ml",
+      "nama": "Bottled Latte 500ml",
+      "kategori": "Bottled Series",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "botol-500ml",
+          "harga": 48000
+        }
+      ]
+    },
+    {
+      "id": "bottled-neera-500ml",
+      "nama": "Bottled Neera 500ml",
+      "kategori": "Bottled Series",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "botol-500ml",
+          "harga": 50000
+        }
+      ]
+    },
+    {
+      "id": "bottled-jeeva-500ml",
+      "nama": "Bottled Jeeva 500ml",
+      "kategori": "Bottled Series",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "botol-500ml",
+          "harga": 50000
+        }
+      ]
+    },
+    {
+      "id": "bottled-kaara-500ml",
+      "nama": "Bottled Kaara 500ml",
+      "kategori": "Bottled Series",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "botol-500ml",
+          "harga": 55000
+        }
+      ]
+    },
+    {
+      "id": "bottled-flavoured-latte-500ml",
+      "nama": "Bottled Flavoured Latte 500ml",
+      "kategori": "Bottled Series",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "botol-500ml",
+          "harga": 55000
+        }
+      ]
+    },
+    {
+      "id": "bottled-chocolate-500ml",
+      "nama": "Bottled Chocolate 500ml",
+      "kategori": "Bottled Series",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "botol-500ml",
+          "harga": 60000
+        }
+      ]
+    },
+    {
+      "id": "bottled-strawberry-500ml",
+      "nama": "Bottled Strawberry 500ml",
+      "kategori": "Bottled Series",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "botol-500ml",
+          "harga": 60000
+        }
+      ]
+    },
+    {
+      "id": "bottled-red-velvet-500ml",
+      "nama": "Bottled Red Velvet 500ml",
+      "kategori": "Bottled Series",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "botol-500ml",
+          "harga": 60000
+        }
+      ]
+    },
+    {
+      "id": "bottled-matcha-500ml",
+      "nama": "Bottled Matcha 500ml",
+      "kategori": "Bottled Series",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "botol-500ml",
+          "harga": 60000
+        }
+      ]
+    },
+    {
+      "id": "chocolate-chip-cookie",
+      "nama": "Chocolate Chip Cookie",
+      "kategori": "Snacks",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "standar",
+          "harga": 10000
+        }
+      ]
+    },
+    {
+      "id": "cinnamon-rolls",
+      "nama": "Cinnamon Rolls",
+      "kategori": "Snacks",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "standar",
+          "harga": 10000
+        }
+      ]
+    },
+    {
+      "id": "pizza-rolls",
+      "nama": "Pizza Rolls",
+      "kategori": "Snacks",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "standar",
+          "harga": 10000
+        }
+      ]
+    },
+    {
+      "id": "lumer-donuts",
+      "nama": "Lumer Donuts",
+      "kategori": "Snacks",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "standar",
+          "harga": 10000
+        }
+      ]
+    },
+    {
+      "id": "greek-donuts",
+      "nama": "Greek Donuts",
+      "kategori": "Snacks",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "standar",
+          "harga": 18000
+        }
+      ]
+    },
+    {
+      "id": "mineral-water",
+      "nama": "Mineral Water",
+      "kategori": "Snacks",
+      "deskripsi": "",
+      "varian": [
+        {
+          "tipe": "standar",
+          "harga": 10000
+        }
+      ]
+    }
+  ]
+}
