@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Layanan Pembayaran
   description: Simulasi pembayaran dan pengembalian dana. Tidak memproses uang sungguhan.
-  version: 1.0.0
+  version: 1.0.1
 paths:
   /v1/pembayaran:
     post:
@@ -32,6 +32,12 @@ paths:
         '422': &id002
           description: Galat
           content: *id001
+        '409':
+          description: Pembayaran pesanan ini sudah dikembalikan
+          content: &id003
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /v1/pembayaran/{id}/refund:
     post:
       summary: 'Kompensasi: kembalikan dana'
@@ -52,6 +58,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/Pembayaran'
         '404': *id002
+        '409':
+          description: Pembayaran ditolak, tidak ada dana untuk dikembalikan
+          content: *id003
   /health:
     get:
       summary: Status layanan

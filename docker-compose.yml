@@ -21,6 +21,11 @@ services:
     build: ./services/katalog
     ports:
       - "8001:5000"
+    environment:
+      DB_PATH: /data/katalog.db
+      STOK_AWAL: "50"
+    volumes:
+      - katalog-data:/data
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
       interval: 10s
@@ -31,6 +36,14 @@ services:
     build: ./services/pesanan
     ports:
       - "8002:5000"
+    environment:
+      DB_PATH: /data/pesanan.db
+      KATALOG_URL: http://katalog:5000
+    volumes:
+      - pesanan-data:/data
+    depends_on:
+      katalog:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
       interval: 10s
@@ -41,6 +54,11 @@ services:
     build: ./services/pembayaran
     ports:
       - "8003:5000"
+    environment:
+      DB_PATH: /data/pembayaran.db
+      MAKS_JUMLAH: "500000"
+    volumes:
+      - pembayaran-data:/data
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
       interval: 10s
@@ -71,3 +89,8 @@ services:
       interval: 10s
       timeout: 3s
       retries: 5
+
+volumes:
+  katalog-data:
+  pesanan-data:
+  pembayaran-data:

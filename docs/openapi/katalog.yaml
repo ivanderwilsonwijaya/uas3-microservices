@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: Layanan Katalog
   description: Menu, harga, dan stok. Memiliki basis data sendiri.
-  version: 1.0.0
+  version: 1.0.1
 paths:
   /v1/menu:
     get:
@@ -130,6 +130,7 @@ components:
       required:
       - tipe
       - harga
+      - stok
       properties:
         tipe:
           type: string
@@ -138,6 +139,10 @@ components:
           type: integer
           description: Rupiah
           example: 18000
+        stok:
+          type: integer
+          minimum: 0
+          example: 50
     Menu:
       type: object
       required:
@@ -159,8 +164,6 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Varian'
-        stok:
-          type: integer
     ItemReservasi:
       type: object
       required:
