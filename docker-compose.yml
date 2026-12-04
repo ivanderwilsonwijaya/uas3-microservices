@@ -11,6 +11,19 @@ services:
     build: ./services/gateway
     ports:
       - "8000:5000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Salin .env.example ke .env lalu isi JWT_SECRET}
+      GATEWAY_USERNAME: ${GATEWAY_USERNAME:?Salin .env.example ke .env lalu isi GATEWAY_USERNAME}
+      GATEWAY_PASSWORD: ${GATEWAY_PASSWORD:?Salin .env.example ke .env lalu isi GATEWAY_PASSWORD}
+      JWT_TTL: "3600"
+      KATALOG_URL: http://katalog:5000
+      PESANAN_URL: http://pesanan:5000
+      REKOMENDASI_URL: http://rekomendasi-ai:5000
+    depends_on:
+      katalog:
+        condition: service_healthy
+      pesanan:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
       interval: 10s
@@ -93,6 +106,8 @@ services:
     build: ./services/rekomendasi-ai
     ports:
       - "8005:5000"
+    environment:
+      MODEL_VERSI: v1
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
       interval: 10s

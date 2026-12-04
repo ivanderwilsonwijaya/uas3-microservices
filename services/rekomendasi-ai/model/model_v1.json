@@ -1,0 +1,317 @@
+{
+  "versi": "v1",
+  "dibuat": "2026-12-04",
+  "jenis": "aturan statistik (frekuensi dan ko-kemunculan), bukan machine learning",
+  "jumlah_transaksi": 400,
+  "dukungan_minimal": 3,
+  "populer": [
+    {
+      "menu_id": "neera",
+      "skor": 0.168
+    },
+    {
+      "menu_id": "americano",
+      "skor": 0.142
+    },
+    {
+      "menu_id": "jeeva",
+      "skor": 0.12
+    },
+    {
+      "menu_id": "cinnamon-rolls",
+      "skor": 0.117
+    },
+    {
+      "menu_id": "lumer-donuts",
+      "skor": 0.107
+    },
+    {
+      "menu_id": "basic-latte",
+      "skor": 0.102
+    },
+    {
+      "menu_id": "pizza-rolls",
+      "skor": 0.102
+    },
+    {
+      "menu_id": "chocolate-chip-cookie",
+      "skor": 0.092
+    },
+    {
+      "menu_id": "strawberry-fizz",
+      "skor": 0.083
+    },
+    {
+      "menu_id": "espresso-tonic",
+      "skor": 0.08
+    }
+  ],
+  "berdampingan": {
+    "americano": [
+      {
+        "menu_id": "pizza-rolls",
+        "skor": 0.316
+      },
+      {
+        "menu_id": "chocolate-chip-cookie",
+        "skor": 0.193
+      },
+      {
+        "menu_id": "basic-latte",
+        "skor": 0.088
+      },
+      {
+        "menu_id": "lumer-donuts",
+        "skor": 0.07
+      },
+      {
+        "menu_id": "jeeva",
+        "skor": 0.053
+      },
+      {
+        "menu_id": "neera",
+        "skor": 0.053
+      },
+      {
+        "menu_id": "strawberry-fizz",
+        "skor": 0.053
+      }
+    ],
+    "basic-latte": [
+      {
+        "menu_id": "cinnamon-rolls",
+        "skor": 0.488
+      },
+      {
+        "menu_id": "neera",
+        "skor": 0.146
+      },
+      {
+        "menu_id": "americano",
+        "skor": 0.122
+      }
+    ],
+    "chocolate-chip-cookie": [
+      {
+        "menu_id": "chocolate-latte",
+        "skor": 0.351
+      },
+      {
+        "menu_id": "americano",
+        "skor": 0.297
+      },
+      {
+        "menu_id": "neera",
+        "skor": 0.243
+      },
+      {
+        "menu_id": "pizza-rolls",
+        "skor": 0.135
+      },
+      {
+        "menu_id": "jeeva",
+        "skor": 0.108
+      }
+    ],
+    "chocolate-latte": [
+      {
+        "menu_id": "chocolate-chip-cookie",
+        "skor": 0.542
+      },
+      {
+        "menu_id": "jeeva",
+        "skor": 0.167
+      }
+    ],
+    "cinnamon-rolls": [
+      {
+        "menu_id": "basic-latte",
+        "skor": 0.426
+      },
+      {
+        "menu_id": "matcha-latte",
+        "skor": 0.319
+      },
+      {
+        "menu_id": "jeeva",
+        "skor": 0.213
+      }
+    ],
+    "espresso-tonic": [
+      {
+        "menu_id": "pizza-rolls",
+        "skor": 0.438
+      }
+    ],
+    "greek-donuts": [
+      {
+        "menu_id": "kaara",
+        "skor": 0.5
+      },
+      {
+        "menu_id": "neera",
+        "skor": 0.208
+      }
+    ],
+    "jeeva": [
+      {
+        "menu_id": "lumer-donuts",
+        "skor": 0.354
+      },
+      {
+        "menu_id": "cinnamon-rolls",
+        "skor": 0.208
+      },
+      {
+        "menu_id": "chocolate-chip-cookie",
+        "skor": 0.083
+      },
+      {
+        "menu_id": "chocolate-latte",
+        "skor": 0.083
+      },
+      {
+        "menu_id": "matcha-latte",
+        "skor": 0.083
+      },
+      {
+        "menu_id": "americano",
+        "skor": 0.062
+      },
+      {
+        "menu_id": "mineral-water",
+        "skor": 0.062
+      }
+    ],
+    "kaara": [
+      {
+        "menu_id": "greek-donuts",
+        "skor": 0.387
+      },
+      {
+        "menu_id": "latte-butterscotch",
+        "skor": 0.097
+      }
+    ],
+    "latte-butterscotch": [
+      {
+        "menu_id": "kaara",
+        "skor": 0.136
+      },
+      {
+        "menu_id": "neera",
+        "skor": 0.136
+      }
+    ],
+    "lumer-donuts": [
+      {
+        "menu_id": "neera",
+        "skor": 0.419
+      },
+      {
+        "menu_id": "jeeva",
+        "skor": 0.395
+      },
+      {
+        "menu_id": "americano",
+        "skor": 0.093
+      },
+      {
+        "menu_id": "matcha-latte",
+        "skor": 0.07
+      },
+      {
+        "menu_id": "strawberry-fizz",
+        "skor": 0.07
+      }
+    ],
+    "mango-fizz": [
+      {
+        "menu_id": "pizza-rolls",
+        "skor": 0.097
+      }
+    ],
+    "matcha-latte": [
+      {
+        "menu_id": "cinnamon-rolls",
+        "skor": 0.517
+      },
+      {
+        "menu_id": "jeeva",
+        "skor": 0.138
+      },
+      {
+        "menu_id": "lumer-donuts",
+        "skor": 0.103
+      }
+    ],
+    "mineral-water": [
+      {
+        "menu_id": "jeeva",
+        "skor": 0.3
+      }
+    ],
+    "neera": [
+      {
+        "menu_id": "lumer-donuts",
+        "skor": 0.269
+      },
+      {
+        "menu_id": "chocolate-chip-cookie",
+        "skor": 0.134
+      },
+      {
+        "menu_id": "basic-latte",
+        "skor": 0.09
+      },
+      {
+        "menu_id": "greek-donuts",
+        "skor": 0.075
+      },
+      {
+        "menu_id": "pizza-rolls",
+        "skor": 0.075
+      },
+      {
+        "menu_id": "americano",
+        "skor": 0.045
+      },
+      {
+        "menu_id": "latte-butterscotch",
+        "skor": 0.045
+      }
+    ],
+    "pizza-rolls": [
+      {
+        "menu_id": "americano",
+        "skor": 0.439
+      },
+      {
+        "menu_id": "espresso-tonic",
+        "skor": 0.341
+      },
+      {
+        "menu_id": "chocolate-chip-cookie",
+        "skor": 0.122
+      },
+      {
+        "menu_id": "neera",
+        "skor": 0.122
+      },
+      {
+        "menu_id": "mango-fizz",
+        "skor": 0.073
+      }
+    ],
+    "strawberry-fizz": [
+      {
+        "menu_id": "americano",
+        "skor": 0.091
+      },
+      {
+        "menu_id": "lumer-donuts",
+        "skor": 0.091
+      }
+    ]
+  }
+}

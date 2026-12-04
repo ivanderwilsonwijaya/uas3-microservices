@@ -15,9 +15,14 @@ Mata kuliah Inovasi Solusi Teknologi berbasis AI (IF2578603).
 
 ## Menjalankan
 
-```bash
+Salin `.env.example` menjadi `.env` lalu isi `JWT_SECRET` (min. 16 karakter), `GATEWAY_USERNAME`, `GATEWAY_PASSWORD`. Tanpa itu `docker compose` berhenti dengan pesan jelas.
+
+```powershell
+Copy-Item .env.example .env
 docker compose up --build
 ```
+
+Gateway di `http://localhost:8000`. Skrip demo: `docs/demo-checkpoint2.md`.
 
 ## Dokumentasi
 

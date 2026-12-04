@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: API Gateway (BFF)
   description: 'Satu pintu masuk: perutean, autentikasi token, dan endpoint komposit. Tanpa data bisnis.'
-  version: 1.0.0
+  version: 1.1.0
 paths:
   /v1/auth/token:
     post:
@@ -44,6 +44,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+        '422': &id002
+          description: Galat
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /v1/ringkasan-menu:
     get:
       summary: 'Komposit: menu dan rekomendasi dalam satu respons'
@@ -58,26 +64,52 @@ paths:
               schema:
                 $ref: '#/components/schemas/RingkasanMenu'
         '401': *id001
+        '502': *id002
+      parameters:
+      - name: menu_id
+        in: query
+        schema:
+          type: string
+        description: Dipakai untuk rekomendasi berdampingan
+      description: 'Menu wajib ada (502 bila Katalog mati). Rekomendasi pelengkap: bila Layanan Rekomendasi
+        AI mati, rekomendasi bernilai null dan ada catatan, status tetap 200.'
   /v1/menu:
     get:
-      summary: Diteruskan ke Katalog
+      summary: Diteruskan ke Katalog (daftar menu)
       operationId: gwMenu
       tags:
       - rute
+      parameters:
+      - name: kategori
+        in: query
+        schema:
+          type: string
       responses:
         '200':
           description: Lihat kontrak Layanan Katalog
-        '401': *id001
+        '401': *id002
+        '502': *id002
   /v1/pesanan:
     post:
-      summary: Diteruskan ke Pesanan
+      summary: Diteruskan ke Pesanan (menjalankan Saga)
       operationId: gwBuatPesanan
       tags:
       - rute
+      description: Status dan isi jawaban Layanan Pesanan diteruskan apa adanya (201, 409, 422, 502).
+        Tidak diulang otomatis karena belum idempoten.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
       responses:
         '201':
           description: Lihat kontrak Layanan Pesanan
-        '401': *id001
+        '401': *id002
+        '409': *id002
+        '422': *id002
+        '502': *id002
   /health:
     get:
       summary: Status layanan
@@ -91,6 +123,42 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Health'
+  /v1/menu/{id}:
+    get:
+      summary: Diteruskan ke Katalog (detail menu)
+      operationId: gwDetailMenu
+      tags:
+      - rute
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Lihat kontrak Layanan Katalog
+        '401': *id002
+        '404': *id002
+        '502': *id002
+  /v1/pesanan/{id}:
+    get:
+      summary: Diteruskan ke Pesanan (lihat pesanan)
+      operationId: gwLihatPesanan
+      tags:
+      - rute
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Lihat kontrak Layanan Pesanan
+        '401': *id002
+        '404': *id002
+        '502': *id002
 components:
   schemas:
     Error:
@@ -103,6 +171,9 @@ components:
           type: string
         pesan:
           type: string
+        pesanan_id:
+          type: string
+          description: Diteruskan dari Layanan Pesanan bila ada
     Health:
       type: object
       required:
@@ -131,6 +202,22 @@ components:
           items:
             type: object
           description: Kosong bila layanan Rekomendasi AI sedang mati (fallback)
+        versi_model:
+          type: string
+          nullable: true
+        catatan:
+          type: string
+    TokenResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+          example: Bearer
+        expires_in:
+          type: integer
+          example: 3600
   securitySchemes:
     bearerAuth:
       type: http
