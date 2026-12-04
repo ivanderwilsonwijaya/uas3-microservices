@@ -39,10 +39,16 @@ services:
     environment:
       DB_PATH: /data/pesanan.db
       KATALOG_URL: http://katalog:5000
+      PEMBAYARAN_URL: http://pembayaran:5000
+      REDIS_URL: redis://redis:6379/0
     volumes:
       - pesanan-data:/data
     depends_on:
       katalog:
+        condition: service_healthy
+      pembayaran:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
@@ -70,7 +76,10 @@ services:
     ports:
       - "8004:5000"
     environment:
+      DB_PATH: /data/notifikasi.db
       REDIS_URL: redis://redis:6379/0
+    volumes:
+      - notifikasi-data:/data
     depends_on:
       redis:
         condition: service_healthy
@@ -94,3 +103,4 @@ volumes:
   katalog-data:
   pesanan-data:
   pembayaran-data:
+  notifikasi-data:

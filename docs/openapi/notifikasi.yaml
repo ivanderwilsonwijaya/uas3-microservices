@@ -1,0 +1,88 @@
+openapi: 3.0.3
+info:
+  title: Layanan Notifikasi
+  description: Mengonsumsi event pesanan dari Redis dan menyimpan notifikasi (simulasi, ditulis ke log).
+    Memiliki basis data sendiri.
+  version: 1.0.0
+paths:
+  /v1/notifikasi:
+    get:
+      summary: Notifikasi terbaru (maksimal 50)
+      operationId: daftarNotifikasi
+      tags:
+      - notifikasi
+      parameters:
+      - name: order_id
+        in: query
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Daftar notifikasi, terbaru lebih dulu
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notifikasi'
+  /health:
+    get:
+      summary: Status layanan
+      operationId: health
+      tags:
+      - operasional
+      responses:
+        '200':
+          description: Layanan hidup
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+components:
+  schemas:
+    Notifikasi:
+      type: object
+      required:
+      - event_id
+      - tipe
+      - pesan
+      properties:
+        event_id:
+          type: string
+        tipe:
+          type: string
+          example: pesanan.dibayar
+        order_id:
+          type: string
+          nullable: true
+        pesan:
+          type: string
+        trace_id:
+          type: string
+          nullable: true
+        diterima:
+          type: string
+          format: date-time
+    Error:
+      type: object
+      required:
+      - kode
+      - pesan
+      properties:
+        kode:
+          type: string
+        pesan:
+          type: string
+    Health:
+      type: object
+      required:
+      - status
+      - service
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+        version:
+          type: string

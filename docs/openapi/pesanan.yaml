@@ -2,11 +2,11 @@ openapi: 3.0.3
 info:
   title: Layanan Pesanan
   description: Membuat pesanan, mengelola status, dan mengoordinasikan Saga.
-  version: 1.0.0
+  version: 1.1.0
 paths:
   /v1/pesanan:
     post:
-      summary: Buat pesanan (memulai Saga)
+      summary: Buat pesanan dan jalankan Saga (stok, bayar, kompensasi)
       operationId: buatPesanan
       tags:
       - pesanan
@@ -18,7 +18,7 @@ paths:
               $ref: '#/components/schemas/PesananBaru'
       responses:
         '201':
-          description: Pesanan diterima
+          description: Pesanan diproses (lihat status)
           content:
             application/json:
               schema:
@@ -35,6 +35,9 @@ paths:
         '502':
           description: Layanan lain gagal
           content: *id001
+      description: 201 dengan status DIBAYAR bila semua langkah sukses, atau status GAGAL bila pembayaran
+        ditolak setelah stok dikembalikan. 409 bila stok tidak cukup. 502 bila Katalog atau Pembayaran
+        tidak dapat dihubungi.
   /v1/pesanan/{id}:
     get:
       summary: Lihat pesanan
@@ -80,6 +83,9 @@ components:
           type: string
         pesan:
           type: string
+        pesanan_id:
+          type: string
+          description: Terisi bila pesanan sempat dibuat lalu gagal (Saga)
     Health:
       type: object
       required:
@@ -133,6 +139,7 @@ components:
           - DITERIMA
           - DIBAYAR
           - GAGAL
+          description: DIBAYAR bila Saga sukses; GAGAL bila pembayaran ditolak (stok sudah dikembalikan)
         items:
           type: array
           items:
@@ -142,3 +149,6 @@ components:
           description: Rupiah
         alasan_gagal:
           type: string
+        pembayaran_id:
+          type: string
+          description: Terisi bila pesanan sudah dibayar
