@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from flask import Flask, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
+from observabilitas import pasang
+
 SERVICE = "pembayaran"
 VERSION = "0.2.0"
 
@@ -92,6 +94,7 @@ def create_app(db_path=None, maks_jumlah=None):
     app.config["MAKS_JUMLAH"] = maks_jumlah if maks_jumlah is not None else int(os.environ.get("MAKS_JUMLAH", "500000"))
     siapkan_db(app.config["DB_PATH"])
     pasang_penanganan_galat(app)
+    pasang(app, SERVICE)
 
     def db():
         if "db" not in g:

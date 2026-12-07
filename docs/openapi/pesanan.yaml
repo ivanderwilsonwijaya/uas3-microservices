@@ -71,6 +71,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Health'
+  /metrics:
+    get:
+      summary: Metrik format Prometheus (teks)
+      operationId: metrik
+      tags:
+      - operasional
+      description: Penghitung permintaan, histogram durasi, dan (untuk layanan pemanggil) status circuit
+        breaker. Disimpan di memori per proses.
+      responses:
+        '200':
+          description: Teks Prometheus
+          content:
+            text/plain:
+              schema:
+                type: string
 components:
   schemas:
     Error:

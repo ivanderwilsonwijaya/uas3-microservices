@@ -2,15 +2,19 @@
 
 Retry hanya aman untuk panggilan yang idempoten. Semua panggilan di sini idempoten:
 GET, reservasi stok (per order_id), DELETE kompensasi, dan pembayaran (per order_id).
-Circuit breaker ditambahkan di Hari 6.
+Circuit breaker (pemutus.py) dipasang di Hari 6.
 """
+import os
 import time
 
 import requests
 
 from galat import Galat
+from observabilitas import METRIK, trace_id_sekarang
+from pemutus import Pemutus
 
 STATUS_DIULANG = {500, 502, 503, 504}
+STATUS_GAGAL_PEMUTUS = {500, 503, 504}
 
 
 class LayananTidakTersedia(Exception):
@@ -20,14 +24,33 @@ class LayananTidakTersedia(Exception):
 
 
 class Klien:
-    def __init__(self, nama, base_url, timeout=2.0, percobaan=3, tunda_dasar=0.2, sesi=None, tidur=time.sleep):
+    def __init__(self, nama, base_url, timeout=2.0, percobaan=3, tunda_dasar=0.2, sesi=None, tidur=time.sleep, pemutus=None):
         self.nama, self.base_url = nama, base_url.rstrip("/")
+        self.pemutus = pemutus or Pemutus(nama, int(os.environ.get("BREAKER_AMBANG", "5")), float(os.environ.get("BREAKER_JEDA", "10")))
+        METRIK.gauge("pemutus_status", {"layanan": nama}, self.pemutus.kode)
         self.timeout, self.percobaan, self.tunda_dasar = timeout, percobaan, tunda_dasar
         self.sesi = sesi or requests.Session()
         self.tidur = tidur
 
     def minta(self, metode, path, json=None, header=None):
         """Mengembalikan respons terakhir yang bukan kegagalan sementara; selain itu LayananTidakTersedia."""
+        if not self.pemutus.boleh():  # cepat gagal: layanan sedang dianggap mati
+            METRIK.hitung("panggilan_hilir_total", {"layanan": self.nama, "hasil": "ditolak_pemutus"})
+            raise LayananTidakTersedia(self.nama)
+        try:
+            r = self._kirim(metode, path, json, header)
+        except BaseException:
+            self.pemutus.catat_gagal()
+            METRIK.hitung("panggilan_hilir_total", {"layanan": self.nama, "hasil": "gagal"})
+            raise
+        self.pemutus.catat_sukses()
+        METRIK.hitung("panggilan_hilir_total", {"layanan": self.nama, "hasil": "sukses"})
+        return r
+
+    def _kirim(self, metode, path, json, header):
+        tid = trace_id_sekarang()
+        if tid:
+            header = {"X-Trace-Id": tid, **(header or {})}
         for i in range(self.percobaan):
             try:
                 r = self.sesi.request(metode, self.base_url + path, json=json, headers=header, timeout=self.timeout)

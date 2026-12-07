@@ -24,6 +24,15 @@ docker compose up --build
 
 Gateway di `http://localhost:8000`. Skrip demo: `docs/demo-checkpoint2.md`.
 
+## Observabilitas dan uji
+
+- Log JSON ke stdout; `X-Trace-Id` mengalir antarlayanan: `docker compose logs | Select-String <trace-id>`.
+- Metrik: `GET /metrics` di setiap layanan (port 8000–8005).
+- Uji beban: `python tools/uji_beban.py --url http://localhost:8000 --user kasir --password <sandi> --jumlah 300 --konkurensi 10`.
+- CI: `.github/workflows/ci.yml`. Catatan hasil ukur: `docs/laporan/bab5-catatan-hari6.md`.
+
+**Status: pembekuan fitur sejak Hari 6.**
+
 ## Dokumentasi
 
 - Keputusan arsitektur: `docs/adr/`

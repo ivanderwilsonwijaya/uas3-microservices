@@ -205,3 +205,16 @@ def test_galat_tak_terduga_berformat_seragam(lingkungan):
     app.config["PROPAGATE_EXCEPTIONS"] = False
     r = klien.get("/v1/meledak")
     assert r.status_code == 500 and r.get_json()["kode"] == "GALAT_INTERNAL"
+
+
+def test_trace_id_permintaan_masuk_ke_semua_event_dan_respons(lingkungan):
+    klien, _, _, penerbit = lingkungan
+    r = klien.post("/v1/pesanan", json={"items": [ITEM]}, headers={"X-Trace-Id": "trace-saga"})
+    assert r.headers["X-Trace-Id"] == "trace-saga"
+    assert {t for _, _, t in penerbit.event} == {"trace-saga"} and len(penerbit.event) >= 2
+
+
+def test_tanpa_trace_id_event_memakai_id_yang_dibuat_server(lingkungan):
+    klien, _, _, penerbit = lingkungan
+    r = klien.post("/v1/pesanan", json={"items": [ITEM]})
+    assert {t for _, _, t in penerbit.event} == {r.headers["X-Trace-Id"]}

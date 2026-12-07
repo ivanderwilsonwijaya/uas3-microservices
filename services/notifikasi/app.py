@@ -14,6 +14,8 @@ from datetime import datetime, timezone
 from flask import Flask, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
+from observabilitas import pasang
+
 SERVICE = "notifikasi"
 VERSION = "0.3.0"
 KANAL = "pesanan"
@@ -101,7 +103,7 @@ def proses_pesan(db_path, mentah):
         db.close()
     if not baru:  # event ganda (dikirim ulang): tidak diproses dua kali
         return None
-    print(json.dumps({"service": SERVICE, "level": "INFO", "msg": "notifikasi dikirim", **baris}), flush=True)
+    log.info("notifikasi dikirim", extra=baris)
     return baris
 
 
@@ -135,6 +137,7 @@ def create_app(db_path=None, redis_url=None, mulai_subscriber=True):
     app.config["DB_PATH"] = db_path or os.environ.get("DB_PATH", "notifikasi.db")
     siapkan_db(app.config["DB_PATH"])
     pasang_penanganan_galat(app)
+    pasang(app, SERVICE)
 
     url = redis_url if redis_url is not None else os.environ.get("REDIS_URL")
     app.config["BERHENTI"] = threading.Event()

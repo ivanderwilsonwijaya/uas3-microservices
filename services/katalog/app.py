@@ -6,6 +6,8 @@ import sqlite3
 from flask import Flask, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
+from observabilitas import pasang
+
 SERVICE = "katalog"
 VERSION = "0.2.0"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -139,6 +141,7 @@ def create_app(db_path=None, seed_file=None, stok_awal=None):
     stok = stok_awal if stok_awal is not None else int(os.environ.get("STOK_AWAL", "50"))
     siapkan_db(app.config["DB_PATH"], seed, stok)
     pasang_penanganan_galat(app)
+    pasang(app, SERVICE)
 
     def db():
         if "db" not in g:

@@ -8,6 +8,7 @@ from flask import Flask, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
 from galat import Galat
+from observabilitas import pasang
 from klien import Klien, KatalogHTTP, PembayaranHTTP
 from peristiwa import PenerbitLog, PenerbitRedis
 
@@ -125,6 +126,7 @@ def create_app(db_path=None, katalog=None, pembayaran=None, penerbit=None):
         penerbit = PenerbitRedis(url) if url else PenerbitLog()
     siapkan_db(app.config["DB_PATH"])
     pasang_penanganan_galat(app)
+    pasang(app, SERVICE)
 
     def db():
         if "db" not in g:
@@ -138,7 +140,7 @@ def create_app(db_path=None, katalog=None, pembayaran=None, penerbit=None):
             d.close()
 
     def terbit(tipe, data):
-        penerbit.terbitkan(tipe, data, request.headers.get("X-Trace-Id"))
+        penerbit.terbitkan(tipe, data, g.trace_id)
 
     def tandai(pid, status, alasan=None, pembayaran_id=None):
         db().execute("UPDATE pesanan SET status = ?, alasan_gagal = ?, pembayaran_id = ? WHERE id = ?",

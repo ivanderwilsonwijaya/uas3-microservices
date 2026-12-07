@@ -3,7 +3,6 @@ Tanpa aturan bisnis dan tanpa data bisnis (ADR-003)."""
 import hmac
 import os
 import time
-import uuid
 from functools import wraps
 
 import jwt
@@ -12,6 +11,7 @@ from werkzeug.exceptions import HTTPException
 
 from galat import Galat
 from klien import Hilir, Klien
+from observabilitas import pasang
 
 SERVICE = "gateway"
 VERSION = "0.4.0"
@@ -46,21 +46,13 @@ def create_app(katalog=None, pesanan=None, rekomendasi=None, secret=None, penggu
     sandi = wajib_env("GATEWAY_PASSWORD", sandi or os.environ.get("GATEWAY_PASSWORD"))
     masa = masa_berlaku or int(os.environ.get("JWT_TTL", "3600"))
     env = os.environ.get
-    katalog = katalog or Hilir("katalog", Klien(env("KATALOG_URL", "http://katalog:5000"), timeout=2.0, percobaan=3))
+    katalog = katalog or Hilir("katalog", Klien(env("KATALOG_URL", "http://katalog:5000"), nama="katalog", timeout=2.0, percobaan=3))
     # Pesanan menjalankan Saga (beberapa panggilan), jadi timeout lebih panjang; POST tidak boleh diulang (belum idempoten)
-    pesanan = pesanan or Hilir("pesanan", Klien(env("PESANAN_URL", "http://pesanan:5000"), timeout=15.0, percobaan=1))
+    pesanan = pesanan or Hilir("pesanan", Klien(env("PESANAN_URL", "http://pesanan:5000"), nama="pesanan", timeout=15.0, percobaan=1))
     # Rekomendasi bersifat pelengkap: cepat menyerah agar fallback tidak memperlambat menu
-    rekomendasi = rekomendasi or Hilir("rekomendasi", Klien(env("REKOMENDASI_URL", "http://rekomendasi-ai:5000"), timeout=1.0, percobaan=1))
+    rekomendasi = rekomendasi or Hilir("rekomendasi", Klien(env("REKOMENDASI_URL", "http://rekomendasi-ai:5000"), nama="rekomendasi", timeout=1.0, percobaan=1))
     pasang_penanganan_galat(app)
-
-    @app.before_request
-    def _jejak():
-        g.trace_id = request.headers.get("X-Trace-Id") or uuid.uuid4().hex
-
-    @app.after_request
-    def _header_jejak(resp):
-        resp.headers["X-Trace-Id"] = g.get("trace_id", "")
-        return resp
+    pasang(app, SERVICE)
 
     def hilir_header():
         return {"X-Trace-Id": g.trace_id}

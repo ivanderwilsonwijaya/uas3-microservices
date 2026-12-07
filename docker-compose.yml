@@ -19,6 +19,8 @@ services:
       KATALOG_URL: http://katalog:5000
       PESANAN_URL: http://pesanan:5000
       REKOMENDASI_URL: http://rekomendasi-ai:5000
+      BREAKER_AMBANG: "5"   # gagal beruntun sebelum pemutus terbuka
+      BREAKER_JEDA: "10"    # detik sebelum satu percobaan pemulihan
     depends_on:
       katalog:
         condition: service_healthy
@@ -54,6 +56,8 @@ services:
       KATALOG_URL: http://katalog:5000
       PEMBAYARAN_URL: http://pembayaran:5000
       REDIS_URL: redis://redis:6379/0
+      BREAKER_AMBANG: "5"
+      BREAKER_JEDA: "10"
     volumes:
       - pesanan-data:/data
     depends_on:

@@ -9,6 +9,8 @@ import os
 from flask import Flask, jsonify, request
 from werkzeug.exceptions import HTTPException
 
+from observabilitas import pasang
+
 SERVICE = "rekomendasi-ai"
 VERSION = "0.4.0"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -57,6 +59,7 @@ def create_app(model_path=None):
     model = muat_model(path)
     app.config["MODEL"] = model
     pasang_penanganan_galat(app)
+    pasang(app, SERVICE)
 
     @app.get("/health")
     def health():
