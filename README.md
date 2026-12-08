@@ -31,7 +31,7 @@ Gateway di `http://localhost:8000`. Skrip demo: `docs/demo-checkpoint2.md`.
 - Uji beban: `python tools/uji_beban.py --url http://localhost:8000 --user kasir --password <sandi> --jumlah 300 --konkurensi 10`.
 - CI: `.github/workflows/ci.yml`. Catatan hasil ukur: `docs/laporan/bab5-catatan-hari6.md`.
 
-**Status: pembekuan fitur sejak Hari 6.**
+**Status: pembekuan fitur sejak Hari 6.** Laporan akhir (Bab 1-7) ada di dokumen yang dikumpulkan; ADR di `docs/adr/`, log kontribusi di `docs/log-kontribusi.md`, penggunaan AI di `docs/ai-usage.md`.
 
 ## Dokumentasi
 
